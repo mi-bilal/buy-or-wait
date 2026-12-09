@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy or Wait? | Muhammad Bilal</title>
+<meta name="description" content="A 90-day balance forecast that tells you how much you can safely pay today. My HackerRank Orchestrate solution, rank #423 of 3,062.">
+<meta name="theme-color" content="#050505">
+<meta property="og:title" content="Buy or Wait?">
+<meta property="og:description" content="The weakest day of the next 90 days decides what you can safely pay today.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mi-bilal.github.io/buy-or-wait/">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<header>
+  <p class="tag">HackerRank Orchestrate · September 2026</p>
+  <h1>Buy or <em>Wait?</em></h1>
+  <p class="lead">Can you pay now, or should you wait? A balance today says little. The lowest balance in the next 90 days says a lot.</p>
+  <p class="by">Muhammad Bilal · final rank <b>#423</b> / 3,062</p>
+</header>
+
+<section class="stats" aria-label="Key numbers">
+  <div><b>90</b><span>days forecast, day by day</span></div>
+  <div><b>250</b><span>requests answered</span></div>
+  <div><b>25,342</b><span>transactions read</span></div>
+  <div><b>215</b><span>tests</span></div>
+</section>
+
+<section>
+  <h2><span>$</span> the idea</h2>
+  <p>For every request the program builds a day-by-day balance for the next 90 days and finds the <b>weakest day</b>. A payment is safe only if the balance never drops below the minimum the person wants to keep. Everything else follows from that one day.</p>
+</section>
+
+<section>
+  <h2><span>$</span> one request, drawn</h2>
+  <p id="story" class="story">Loading the example…</p>
+  <figure>
+    <svg id="chart" viewBox="0 0 720 340" role="img" aria-label="Balance over 90 days with the minimum line and the weakest day marked"></svg>
+    <figcaption>
+      <span class="key k-green">forecast balance</span>
+      <span class="key k-red">balance if paid in full today</span>
+      <span class="key k-dash">minimum to keep</span>
+    </figcaption>
+  </figure>
+  <pre id="answer" class="console" aria-label="The program's answer"></pre>
+  <noscript><p>The chart needs JavaScript. The data is in <a href="example.json">example.json</a>.</p></noscript>
+</section>
+
+<section>
+  <h2><span>$</span> what I built</h2>
+  <div class="cards">
+    <article>
+      <h3>The weakest day decides</h3>
+      <p>Safe amount = the lowest margin over the whole 90 days, never more than the request.</p>
+    </article>
+    <article>
+      <h3>Exactly on the minimum is fine</h3>
+      <p>The rule is a strict “below”. Ending a day on the minimum is allowed, one cent under is not.</p>
+    </article>
+    <article>
+      <h3>Two answers, not one</h3>
+      <p>How much is safe <i>today</i>, and the earliest date a full payment becomes safe.</p>
+    </article>
+    <article>
+      <h3>Bills found from history</h3>
+      <p>Repeating bills and salary are detected from the transactions, with an amount rule that can be swapped and compared.</p>
+    </article>
+    <article>
+      <h3>Money is never a float</h3>
+      <p>Every amount is a <code>Decimal</code> rounded to cents. Floats say 0.1 + 0.2 ≠ 0.3.</p>
+    </article>
+    <article>
+      <h3>The model only reads</h3>
+      <p>A language model may extract facts from messages and receipts. It never decides money.</p>
+    </article>
+    <article>
+      <h3>Every number must be in the text</h3>
+      <p>An amount, date or percentage the model returns is dropped unless it appears literally in the source.</p>
+    </article>
+    <article>
+      <h3>Messages cannot give orders</h3>
+      <p>Two messages in the data tried to push a payment. Text can add facts. It cannot instruct the program.</p>
+    </article>
+    <article>
+      <h3>A second pair of eyes</h3>
+      <p>A separate validator re-simulates the chosen plan before any row is written.</p>
+    </article>
+    <article>
+      <h3>Runs with no key</h3>
+      <p>Without an API key it falls back to a keyword reader. A saved run replays to the identical file, byte for byte.</p>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2><span>$</span> how it did</h2>
+  <p>On the 25 solved samples, in the offline run I submitted (no model, receipt images not read):</p>
+  <div class="bars">
+    <div><span>payment method right</span><i style="--w:80%"></i><b>20 / 25</b></div>
+    <div><span>status right</span><i style="--w:76%"></i><b>19 / 25</b></div>
+  </div>
+  <p class="small">Every one of the 250 test answers passed the independent validator. The challenge data and statement belong to HackerRank.</p>
+</section>
+
+<section>
+  <h2><span>$</span> how it is built</h2>
+  <pre class="console">dataset ─▶ load &amp; validate ─▶ read evidence ─▶ check evidence
+                                                   │
+output.csv ◀─ write ◀─ validate output ◀─ forecast &amp; choose plan</pre>
+  <p>Seven checkpointed steps (the last one writes the reports), Python 3.11, strict typed models, 215 tests including ones that change the input in ways the answer must not notice. The forecast function was later split from 238 lines into small named steps, with all 550 test decisions unchanged.</p>
+</section>
+
+<footer>
+  <p><a href="https://github.com/mi-bilal/buy-or-wait">Code on GitHub</a> · <a href="https://www.hackerrank.com">HackerRank</a></p>
+  <p>Created by Muhammad Bilal</p>
+</footer>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -2,6 +2,8 @@
 
 My solution to the **Buy or Wait?** challenge from HackerRank Orchestrate, September 2026 (final rank #423 of 3,062).
 
+Website: https://mi-bilal.github.io/buy-or-wait/
+
 Given a person's money history, their messages and receipt images, and a purchase they want to make, the program answers one question: **can they safely pay now, and if not, what should they do instead?**
 
 For every request it returns how much is safe to pay today, whether to pay in full, pay partly, use an installment plan or wait, the earliest date a full payment becomes safe, any spending that would have to change, and a plain-language reason.
