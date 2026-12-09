@@ -1,0 +1,10 @@
+pydantic>=2.12,<3
+langgraph>=1,<2
+langgraph-checkpoint-sqlite>=3,<4
+groq>=0.32,<1
+typer>=0.20,<1
+rich>=14,<15
+pillow>=12,<13
+opentelemetry-api>=1.38,<2
+opentelemetry-sdk>=1.38,<2
+python-dotenv>=1.1,<2
