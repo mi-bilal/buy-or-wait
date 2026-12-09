@@ -2,11 +2,11 @@
 
 # Buy or Wait?
 
-Buy or Wait? decides whether a person can safely afford a purchase right now, and tells them what to do instead when they cannot. It was built for HackerRank Orchestrate in September 2026, where it finished #423 out of 3,062 participants.
+Buy or Wait? is my entry for HackerRank Orchestrate in September 2026, where I finished in the top 14% (rank #423 out of 3,062 participants). It decides whether a person can safely afford a purchase right now, and tells them what to do instead when they cannot.
 
 <p>
   <a href="https://mi-bilal.github.io/buy-or-wait/"><img src="https://img.shields.io/badge/Live_site-00EA64?style=for-the-badge&logoColor=black" alt="Live site"></a>
-  <img src="https://img.shields.io/badge/HackerRank-%23423_of_3%2C062-0E141B?style=for-the-badge&logo=hackerrank&logoColor=00EA64" alt="HackerRank rank 423 of 3,062">
+  <img src="https://img.shields.io/badge/HackerRank-Top_14%25-0E141B?style=for-the-badge&logo=hackerrank&logoColor=00EA64" alt="HackerRank Orchestrate, top 14 percent">
   <img src="https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.11+">
   <img src="https://img.shields.io/badge/tests-215_passing-2EA44F?style=for-the-badge" alt="215 tests passing">
   <img src="https://img.shields.io/badge/mypy-strict-1F5082?style=for-the-badge" alt="mypy strict">
@@ -32,7 +32,18 @@ The green line is the forecast, the red line is the balance that paying in full 
 
 ## How it works
 
-<img src="assets/flow.png" alt="The seven workflow steps: load and validate, read evidence, check evidence, forecast and plan, validate output, write output.csv, reports." width="100%">
+```mermaid
+flowchart LR
+    A[Dataset] --> B[Load and validate]
+    B --> C[Read evidence<br/>messages and receipts]
+    C --> D[Check the evidence]
+    D --> E[90 day forecast<br/>and plan selection]
+    E --> F[Independent validation]
+    F --> G[Write output.csv]
+    G --> H[Reports]
+```
+
+The workflow runs as seven checkpointed steps, so an interrupted run can be resumed from where it stopped.
 
 - **Forecast.** Repeating bills and salary are inferred from the transaction history, and the rule that estimates each recurring amount is interchangeable, so several estimators could be compared against one another. All money is held as `Decimal` values rounded to cents, since binary floating point cannot represent amounts such as 0.1 + 0.2 exactly.
 - **Evidence.** Messages and receipts can carry what the history lacks, such as a confirmed bill or a postponed payment. A Groq language model extracts those facts and nothing more, and without an API key a keyword reader takes its place so the system still runs end to end.
